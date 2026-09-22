@@ -1,40 +1,32 @@
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-
     background: #0F766E;
-
     display: flex;
     justify-content: center;
     align-items: center;
 }
-
 .container {
     background: #FFFDF5;
     width: 90%;
     max-width: 500px;
     padding: 30px;
     border-radius: 15px;
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
-
 h1 {
     text-align: center;
     color: #134E4A;
     margin-bottom: 25px;
 }
-
 label {
     color: #134E4A;
     font-weight: bold;
 }
-
 input,
 select {
     width: 100%;
@@ -44,7 +36,6 @@ select {
     border-radius: 6px;
     font-size: 15px;
 }
-
 button {
     width: 100%;
     padding: 12px;
@@ -55,32 +46,26 @@ button {
     font-size: 16px;
     cursor: pointer;
 }
-
 button:hover {
     background: #0F766E;
 }
-
 .question {
     margin-bottom: 20px;
 }
-
 .question p {
     color: #134E4A;
     font-weight: bold;
 }
-
 .question label {
     display: block;
     margin: 8px 0;
     font-weight: normal;
     color: #333;
 }
-
 #message {
     text-align: center;
     color: #134E4A;
 }
-
 #score {
     text-align: center;
     font-size: 20px;
