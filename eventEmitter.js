@@ -1,8 +1,8 @@
-// Exp 1
 // Step 1: Module ko sirf ek baar top par import karein
 const EventEmitter = require('events');
 
 // --- PART 1: Custom EventEmitter ('greet' aur 'exit') ---
+
 const myEmitter = new EventEmitter();
 
 myEmitter.on('greet', (name) => {
@@ -18,6 +18,7 @@ myEmitter.emit('exit');
 
 
 // --- PART 2: DOM-like Event Handling (Button Class) ---
+
 class Button extends EventEmitter {}
 
 const button = new Button();
@@ -27,3 +28,22 @@ button.on('mouseover', () => console.log('Mouse is over the button.'));
 
 button.emit('click');
 button.emit('mouseover');
+
+
+// --- PART 3: Visualize Event Loop ---
+
+console.log("Start");
+
+setTimeout(() => {
+    console.log("setTimeout executed");
+}, 0);
+
+setImmediate(() => {
+    console.log("setImmediate executed");
+});
+
+process.nextTick(() => {
+    console.log("process.nextTick executed");
+});
+
+console.log("End");
