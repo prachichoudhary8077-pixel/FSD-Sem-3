@@ -1,0 +1,436 @@
+<!-- // server.js
+
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const PORT = 3000;
+const dataFile = path.join(__dirname, "courses.json");
+
+function getCourses() {
+    if (!fs.existsSync(dataFile)) {
+        fs.writeFileSync(dataFile, "[]");
+    }
+    return JSON.parse(fs.readFileSync(dataFile, "utf8"));
+}
+
+function saveCourses(courses) {
+    fs.writeFileSync(dataFile, JSON.stringify(courses, null, 2));
+}
+
+const server = http.createServer((req, res) => {
+
+    // Display website
+    if (req.url === "/" && req.method === "GET") {
+        res.writeHead(200, { "Content-Type": "text/html" });
+        fs.createReadStream(path.join(__dirname, "index.html")).pipe(res);
+        return;
+    }
+
+    // View courses
+    if (req.url === "/courses" && req.method === "GET") {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(getCourses()));
+        return;
+    }
+
+    // Add, Update and Delete courses
+    if (req.url === "/courses" &&
+        ["POST", "PUT", "DELETE"].includes(req.method)) {
+
+        let body = "";
+
+        req.on("data", chunk => {
+            body += chunk.toString();
+        });
+
+        req.on("end", () => {
+            try {
+                const data = JSON.parse(body);
+                let courses = getCourses();
+
+                if (req.method === "POST") {
+                    const { id, courseName, courseCode, department } = data;
+
+                    if (!id || !courseName || !courseCode || !department) {
+                        res.writeHead(400);
+                        res.end("All fields are required");
+                        return;
+                    }
+
+                    if (courses.some(c => String(c.id) === String(id))) {
+                        res.writeHead(409);
+                        res.end("Course ID already exists");
+                        return;
+                    }
+
+                    courses.push({
+                        id,
+                        courseName,
+                        courseCode,
+                        department
+                    });
+                }
+
+                if (req.method === "PUT") {
+                    const index = courses.findIndex(
+                        c => String(c.id) === String(data.id)
+                    );
+
+                    if (index === -1) {
+                        res.writeHead(404);
+                        res.end("Course not found");
+                        return;
+                    }
+
+                    if (!data.courseName || !data.courseCode || !data.department) {
+                        res.writeHead(400);
+                        res.end("All fields are required");
+                        return;
+                    }
+
+                    courses[index] = {
+                        id: data.id,
+                        courseName: data.courseName,
+                        courseCode: data.courseCode,
+                        department: data.department
+                    };
+                }
+
+                if (req.method === "DELETE") {
+                    const oldLength = courses.length;
+
+                    courses = courses.filter(
+                        c => String(c.id) !== String(data.id)
+                    );
+
+                    if (courses.length === oldLength) {
+                        res.writeHead(404);
+                        res.end("Course not found");
+                        return;
+                    }
+                }
+
+                saveCourses(courses);
+
+                res.writeHead(200, { "Content-Type": "application/json" });
+                res.end(JSON.stringify({
+                    message: "Operation successful"
+                }));
+
+            } catch (error) {
+                res.writeHead(400);
+                res.end("Invalid request");
+            }
+        });
+        return;
+    }
+
+    res.writeHead(404);
+    res.end("Page not found");
+});
+
+server.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+}); -->
+
+// index.html
+// course.json
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Management System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+h1 {
+    text-align: center;
+    color: #303f9f;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #3949ab;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.actions {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #3949ab;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f4f5ff;
+}
+
+.delete {
+    background: #e53935;
+}
+
+.edit {
+    background: #00897b;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Course Management System</h1>
+
+    <h2>Add / Update Course</h2>
+
+    <form id="courseForm">
+
+        <input type="text" id="id"
+               placeholder="ID" required>
+
+        <input type="text" id="courseName"
+               placeholder="Course Name" required>
+
+        <input type="text" id="courseCode"
+               placeholder="Course Code" required>
+
+        <input type="text" id="department"
+               placeholder="Department" required>
+
+        <div class="actions">
+            <button type="submit" id="saveBtn">
+                Add Course
+            </button>
+
+            <button type="button" onclick="resetForm()">
+                Clear
+            </button>
+        </div>
+    </form>
+
+    <h2>Course List</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Course Name</th>
+                    <th>Course Code</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="courseTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let editing = false;
+let courseData = [];
+
+async function loadCourses() {
+    try {
+        const response = await fetch("/courses");
+        if (!response.ok) throw new Error("Unable to load courses");
+
+        courseData = await response.json();
+
+        const table = document.getElementById("courseTable");
+        table.innerHTML = "";
+
+        courseData.forEach(course => {
+            const row = document.createElement("tr");
+
+            [
+                course.id,
+                course.courseName,
+                course.courseCode,
+                course.department
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.className = "edit";
+            editButton.onclick = () => editCourse(course.id);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete";
+            deleteButton.onclick = () => deleteCourse(course.id);
+
+            actionCell.append(editButton, " ", deleteButton);
+            row.appendChild(actionCell);
+            table.appendChild(row);
+        });
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+document.getElementById("courseForm").addEventListener(
+    "submit", async function(event) {
+        event.preventDefault();
+
+        const course = {
+            id: document.getElementById("id").value.trim(),
+            courseName: document.getElementById("courseName").value.trim(),
+            courseCode: document.getElementById("courseCode").value.trim(),
+            department: document.getElementById("department").value.trim()
+        };
+
+        try {
+            const response = await fetch("/courses", {
+                method: editing ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(course)
+            });
+
+            if (!response.ok) {
+                throw new Error(await response.text());
+            }
+
+            alert(editing ? "Course Updated!" : "Course Added!");
+            resetForm();
+            loadCourses();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+);
+
+function editCourse(id) {
+    const course = courseData.find(
+        c => String(c.id) === String(id)
+    );
+
+    if (!course) return;
+
+    document.getElementById("id").value = course.id;
+    document.getElementById("courseName").value = course.courseName;
+    document.getElementById("courseCode").value = course.courseCode;
+    document.getElementById("department").value = course.department;
+
+    document.getElementById("id").readOnly = true;
+
+    editing = true;
+    document.getElementById("saveBtn").textContent = "Update Course";
+
+    window.scrollTo(0, 0);
+}
+
+async function deleteCourse(id) {
+    if (!confirm("Are you sure you want to delete this course?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/courses", {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ id })
+        });
+
+        if (!response.ok) {
+            throw new Error(await response.text());
+        }
+
+        alert("Course Deleted!");
+
+        if (document.getElementById("id").value === String(id)) {
+            resetForm();
+        }
+
+        loadCourses();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function resetForm() {
+    document.getElementById("courseForm").reset();
+    document.getElementById("id").readOnly = false;
+    document.getElementById("saveBtn").textContent = "Add Course";
+    editing = false;
+}
+
+loadCourses();
+</script>
+
+</body>
+</html> -->

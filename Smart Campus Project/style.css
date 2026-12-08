@@ -1,0 +1,1078 @@
+/* ================================
+   Smart Campus - Main CSS
+   Created by Prachi Choudhary
+================================ */
+/* ---------- Basic Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #222;
+    line-height: 1.6;
+}
+/* ---------- Navigation Bar ---------- */
+.navbar {
+    background-color: #123b6d;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+.navbar nav {
+    display: flex;
+    gap: 22px;
+}
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.navbar nav a:hover {
+    color: #8ed1ff;
+}
+/* ---------- Hero Section ---------- */
+.hero {
+    min-height: 560px;
+    background: linear-gradient(
+        135deg,
+        #123b6d,
+        #1976a8
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+.hero-content {
+    max-width: 850px;
+    color: white;
+}
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+.hero p {
+    font-size: 19px;
+    max-width: 700px;
+    margin: auto;
+    color: #e8f5ff;
+}
+.hero-buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    background-color: white;
+    color: #123b6d;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: translateY(-3px);
+}
+.secondary-btn {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+/* ---------- Features Section ---------- */
+.features {
+    padding: 70px 7%;
+    text-align: center;
+}
+.features h2 {
+    font-size: 34px;
+    color: #123b6d;
+    margin-bottom: 10px;
+}
+.section-text {
+    color: #666;
+    margin-bottom: 40px;
+}
+/* ---------- Feature Cards ---------- */
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.feature-card {
+    background-color: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.13);
+}
+.icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+.feature-card h3 {
+    color: #123b6d;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+.feature-card p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+.feature-card a {
+    color: #1976a8;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* ---------- Offline Section ---------- */
+.offline-section {
+    background-color: #123b6d;
+    color: white;
+    padding: 55px 7%;
+    text-align: center;
+}
+.offline-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+.offline-section p {
+    max-width: 850px;
+    margin: auto;
+    color: #e5f2ff;
+}
+/* ---------- Emergency Section ---------- */
+.emergency {
+    padding: 65px 7%;
+    text-align: center;
+}
+.emergency h2 {
+    color: #123b6d;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+.emergency-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.emergency-container div {
+    background-color: white;
+    padding: 25px 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+.emergency-container strong {
+    color: #123b6d;
+    font-size: 18px;
+}
+.emergency-container p {
+    color: #666;
+    margin-top: 8px;
+    font-size: 14px;
+}
+/* ---------- Footer ---------- */
+footer {
+    background-color: #0b2748;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+footer h3 {
+    margin-bottom: 8px;
+}
+footer p {
+    color: #d6e5f3;
+    margin: 5px 0;
+}
+footer .copyright {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #9db5ca;
+}
+/* ---------- Responsive Design ---------- */
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero h1 {
+        font-size: 38px;
+    }
+    .feature-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .emergency-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .navbar nav {
+        gap: 10px;
+    }
+    .navbar nav a {
+        font-size: 13px;
+    }
+    .hero {
+        min-height: 500px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+    .emergency-container {
+        grid-template-columns: 1fr;
+    }
+    .features h2 {
+        font-size: 27px;
+    }
+}
+/* ---------- Student Login ---------- */
+.login-section {
+    min-height: 650px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: #f5f7fb;
+}
+.login-box {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+    text-align: center;
+}
+.login-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+.login-box h1 {
+    color: #123b6d;
+    margin-bottom: 8px;
+}
+.login-box > p {
+    color: #666;
+    margin-bottom: 30px;
+}
+.login-box form {
+    text-align: left;
+}
+.login-box label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+.login-box input:focus {
+    border-color: #1976a8;
+}
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #123b6d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.login-btn:hover {
+    background: #1976a8;
+}
+.back-home {
+    display: inline-block;
+    margin-top: 25px;
+    color: #1976a8;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* ---------- Student Dashboard ---------- */
+
+.dashboard-header {
+    background: #123b6d;
+    color: white;
+    padding: 45px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-text {
+    color: #b9dcf5;
+    margin-bottom: 5px;
+}
+
+.dashboard-header h1 {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.date-box {
+    background: white;
+    color: #123b6d;
+    padding: 18px 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.date-box p {
+    color: #666;
+    font-size: 14px;
+}
+
+.dashboard-section {
+    padding: 45px 7%;
+}
+
+.dashboard-section h2 {
+    color: #123b6d;
+    margin-bottom: 25px;
+}
+
+
+/* Student Information */
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.info-card span {
+    font-size: 30px;
+}
+
+.info-card h3 {
+    color: #123b6d;
+    margin: 8px 0;
+}
+
+.info-card p {
+    color: #666;
+}
+
+
+/* Academic Cards */
+
+.academic-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.academic-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.academic-card span {
+    font-size: 30px;
+}
+
+.academic-card h3 {
+    color: #123b6d;
+    margin: 8px 0;
+}
+
+.academic-card strong {
+    display: block;
+    font-size: 28px;
+    color: #1976a8;
+}
+
+.academic-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* Dashboard Grid */
+
+.dashboard-grid {
+    padding: 0 7% 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.dashboard-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.box-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.box-heading h2 {
+    color: #123b6d;
+    font-size: 20px;
+}
+
+.box-heading a {
+    color: #1976a8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+/* Assignments */
+
+.assignment {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.assignment h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.assignment p {
+    color: #777;
+    font-size: 13px;
+}
+
+.pending,
+.submitted {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff1d6;
+    color: #b56a00;
+}
+
+.submitted {
+    background: #dff5e7;
+    color: #21854b;
+}
+
+
+/* Timetable */
+
+.class-row {
+    display: flex;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.class-row > span {
+    min-width: 110px;
+    color: #1976a8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.class-row strong {
+    color: #333;
+}
+
+.class-row p {
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* Notices */
+
+.notice-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.notice-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.notice-card h3 {
+    color: #123b6d;
+    margin: 12px 0 8px;
+}
+
+.notice-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.notice-card small {
+    display: block;
+    margin-top: 15px;
+    color: #999;
+}
+
+.notice-tag {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.academic {
+    background: #e2efff;
+    color: #1767a8;
+}
+
+.event {
+    background: #eee5ff;
+    color: #7040a8;
+}
+
+.general {
+    background: #e5f5e9;
+    color: #247a43;
+}
+
+
+/* Quick Services */
+
+.quick-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.quick-container a {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 28px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.quick-container a:hover {
+    transform: translateY(-5px);
+}
+
+.quick-container span {
+    display: block;
+    font-size: 14px;
+    color: #123b6d;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+/* Dashboard Responsive */
+
+@media (max-width: 900px) {
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .info-container,
+    .academic-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notice-container {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .info-container,
+    .academic-container {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+    }
+
+    .assignment {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+/* ---------- Common Page Header ---------- */
+
+.page-header {
+    background: #123b6d;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.page-header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #dceeff;
+}
+
+
+/* ---------- Tables ---------- */
+
+.table-container {
+    background: white;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #123b6d;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+tr:hover {
+    background: #f5f9fc;
+}
+
+
+/* ---------- Result Status ---------- */
+
+.result-pass,
+.result-current {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.result-pass {
+    background: #dff5e7;
+    color: #21854b;
+}
+
+.result-current {
+    background: #e2efff;
+    color: #1767a8;
+}
+
+
+/* ---------- Assignment List ---------- */
+
+.assignment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.assignment-item {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.assignment-item h3 {
+    color: #123b6d;
+    margin-bottom: 5px;
+}
+
+.assignment-item p {
+    color: #666;
+    font-size: 14px;
+}
+
+.assignment-item small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .assignment-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+ /* ---------- Faculty Search ---------- */
+
+.faculty-search-section {
+    padding: 45px 7% 10px;
+}
+
+.faculty-search-box {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.faculty-search-box h2 {
+    color: #123b6d;
+    margin-bottom: 5px;
+}
+
+.faculty-search-box p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.faculty-search-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.faculty-search-box input:focus {
+    border-color: #1976a8;
+}
+
+
+/* ---------- Faculty Cards ---------- */
+
+.faculty-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.faculty-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.faculty-card:hover {
+    transform: translateY(-5px);
+}
+
+.faculty-icon {
+    min-width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e8f3fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+}
+
+.faculty-details h3 {
+    color: #123b6d;
+    margin-bottom: 10px;
+}
+
+.faculty-details p {
+    color: #666;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.faculty-details strong {
+    color: #333;
+}
+
+
+/* ---------- No Result ---------- */
+
+.no-result {
+    display: none;
+    text-align: center;
+    color: #777;
+    padding: 30px;
+}
+
+
+/* ---------- Departments ---------- */
+
+.department-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.department-card {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.department-card span {
+    font-size: 35px;
+}
+
+.department-card h3 {
+    color: #123b6d;
+    margin: 8px 0;
+}
+
+.department-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* ---------- Faculty Responsive ---------- */
+
+@media (max-width: 900px) {
+
+    .faculty-container {
+        grid-template-columns: 1fr;
+    }
+
+    .department-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .faculty-card {
+        flex-direction: column;
+    }
+
+    .department-container {
+        grid-template-columns: 1fr;
+    }
+}
+ /* ---------- Faculty Search ---------- */
+
+.faculty-search-section {
+    padding: 45px 7% 10px;
+}
+
+.faculty-search-box {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.faculty-search-box h2 {
+    color: #123b6d;
+    margin-bottom: 5px;
+}
+
+.faculty-search-box p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.faculty-search-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.faculty-search-box input:focus {
+    border-color: #1976a8;
+}
+/* ---------- Faculty Cards ---------- */
+.faculty-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.faculty-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+.faculty-card:hover {
+    transform: translateY(-5px);
+}
+.faculty-icon {
+    min-width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e8f3fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+}
+.faculty-details h3 {
+    color: #123b6d;
+    margin-bottom: 10px;
+}
+.faculty-details p {
+    color: #666;
+    font-size: 14px;
+    margin: 5px 0;
+}
+.faculty-details strong {
+    color: #333;
+}
+/* ---------- No Result ---------- */
+.no-result {
+    display: none;
+    text-align: center;
+    color: #777;
+    padding: 30px;
+}
+/* ---------- Departments ---------- */
+.department-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.department-card {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+.department-card span {
+    font-size: 35px;
+}
+.department-card h3 {
+    color: #123b6d;
+    margin: 8px 0;
+}
+.department-card p {
+    color: #777;
+    font-size: 14px;
+}
+/* ---------- Faculty Responsive ---------- */
+@media (max-width: 900px) {
+    .faculty-container {
+        grid-template-columns: 1fr;
+    }
+    .department-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .faculty-card {
+        flex-direction: column;
+    }
+    .department-container {
+        grid-template-columns: 1fr;
+    }
+}

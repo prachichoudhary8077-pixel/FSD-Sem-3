@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            🎓 Smart Campus
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="faculty.html">Faculty</a>
+            <a href="clubs.html">Clubs</a>
+            <a href="campus-map.html">Campus Map</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+
+        <div>
+
+            <p class="welcome-text">
+                Welcome back 👋
+            </p>
+
+            <h1>
+                Hello, <span id="displayStudentName">Student</span>
+            </h1>
+
+            <p>
+                <strong>Admission No:</strong>
+                <span id="displayAdmissionNo">---</span>
+            </p>
+
+        </div>
+
+        <div class="date-box">
+
+            <p>Today's Date</p>
+
+            <strong id="currentDate">
+                Loading...
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- Student Information -->
+    <section class="dashboard-section">
+
+        <h2>Student Information</h2>
+
+        <div class="info-container">
+
+            <div class="info-card">
+                <span>🏫</span>
+                <h3>Branch</h3>
+                <p>CSE - Data Science</p>
+            </div>
+
+            <div class="info-card">
+                <span>📚</span>
+                <h3>Semester</h3>
+                <p>Semester 3</p>
+            </div>
+
+            <div class="info-card">
+                <span>👥</span>
+                <h3>Section</h3>
+                <p>Section A</p>
+            </div>
+
+            <div class="info-card">
+                <span>🏢</span>
+                <h3>Department</h3>
+                <p>Computer Science</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Academic Overview -->
+    <section class="dashboard-section">
+
+        <h2>Academic Overview</h2>
+
+        <div class="academic-container">
+
+            <div class="academic-card">
+
+                <span>📊</span>
+
+                <h3>CGPA</h3>
+
+                <strong>8.56</strong>
+
+                <p>Overall CGPA</p>
+
+            </div>
+
+
+            <div class="academic-card">
+
+                <span>📅</span>
+
+                <h3>Attendance</h3>
+
+                <strong>93.6%</strong>
+
+                <p>Overall Attendance</p>
+
+            </div>
+
+
+            <div class="academic-card">
+
+                <span>📝</span>
+
+                <h3>Assignments</h3>
+
+                <strong>8 / 10</strong>
+
+                <p>Submitted</p>
+
+            </div>
+
+
+            <div class="academic-card">
+
+                <span>📖</span>
+
+                <h3>Results</h3>
+
+                <strong>View</strong>
+
+                <p>Semester Results</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Two Column Section -->
+    <section class="dashboard-grid">
+
+
+        <!-- Upcoming Assignments -->
+        <div class="dashboard-box">
+
+            <div class="box-heading">
+
+                <h2>📝 Upcoming Assignments</h2>
+
+                <a href="academics.html">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="assignment">
+
+                <div>
+
+                    <h3>Operating System</h3>
+
+                    <p>Process Management Assignment</p>
+
+                </div>
+
+                <span class="pending">
+                    Pending
+                </span>
+
+            </div>
+
+
+            <div class="assignment">
+
+                <div>
+
+                    <h3>Object Oriented Programming</h3>
+
+                    <p>OOP Assignment - II</p>
+
+                </div>
+
+                <span class="submitted">
+                    Submitted
+                </span>
+
+            </div>
+
+
+            <div class="assignment">
+
+                <div>
+
+                    <h3>Mathematics</h3>
+
+                    <p>Probability & Distribution</p>
+
+                </div>
+
+                <span class="pending">
+                    Pending
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Today's Timetable -->
+        <div class="dashboard-box">
+
+            <div class="box-heading">
+
+                <h2>🕐 Today's Timetable</h2>
+
+                <a href="academics.html">
+                    Full Timetable
+                </a>
+
+            </div>
+
+
+            <div class="class-row">
+
+                <span>09:00 - 10:00</span>
+
+                <div>
+                    <strong>Operating System</strong>
+                    <p>Room: CSE-301</p>
+                </div>
+
+            </div>
+
+
+            <div class="class-row">
+
+                <span>10:00 - 11:00</span>
+
+                <div>
+                    <strong>OOP with C++</strong>
+                    <p>Room: CSE-302</p>
+                </div>
+
+            </div>
+
+
+            <div class="class-row">
+
+                <span>11:30 - 12:30</span>
+
+                <div>
+                    <strong>Mathematics</strong>
+                    <p>Room: LT-02</p>
+                </div>
+
+            </div>
+
+
+            <div class="class-row">
+
+                <span>02:00 - 04:00</span>
+
+                <div>
+                    <strong>DSA Lab</strong>
+                    <p>Lab: CSE Lab-2</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Notices -->
+    <section class="dashboard-section">
+
+        <h2>📢 Important Notices</h2>
+
+        <div class="notice-container">
+
+            <div class="notice-card">
+
+                <span class="notice-tag academic">
+                    Academic
+                </span>
+
+                <h3>Internal Assessment</h3>
+
+                <p>
+                    Internal assessment schedule has been
+                    updated.
+                </p>
+
+                <small>
+                    Posted today
+                </small>
+
+            </div>
+
+
+            <div class="notice-card">
+
+                <span class="notice-tag event">
+                    Event
+                </span>
+
+                <h3>College Tech Fest</h3>
+
+                <p>
+                    Registrations are open for upcoming
+                    technical events.
+                </p>
+
+                <small>
+                    Posted 2 days ago
+                </small>
+
+            </div>
+
+
+            <div class="notice-card">
+
+                <span class="notice-tag general">
+                    General
+                </span>
+
+                <h3>Library Timing</h3>
+
+                <p>
+                    Library timings have been updated
+                    for the current semester.
+                </p>
+
+                <small>
+                    Posted 3 days ago
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Quick Services -->
+    <section class="dashboard-section">
+
+        <h2>⚡ Quick Services</h2>
+
+        <div class="quick-container">
+
+            <a href="academics.html">
+                📚
+                <span>Academics</span>
+            </a>
+
+            <a href="faculty.html">
+                👨‍🏫
+                <span>Find Faculty</span>
+            </a>
+
+            <a href="campus-map.html">
+                🗺️
+                <span>Campus Map</span>
+            </a>
+
+            <a href="complaints.html">
+                🛠️
+                <span>Report Problem</span>
+            </a>
+
+            <a href="clubs.html">
+                🎯
+                <span>College Clubs</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>🎓 Smart Campus Management Platform</h3>
+
+        <p>
+            One Campus • One Platform • One Search
+        </p>
+
+        <p>
+            Created by Prachi Choudhary
+        </p>
+
+        <p class="copyright">
+            © 2026 Smart Campus. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+
+    <!-- Dashboard JavaScript -->
+    <script>
+
+        // Display student name
+        const studentName =
+            localStorage.getItem("studentName");
+
+        const admissionNo =
+            localStorage.getItem("admissionNo");
+
+
+        if (studentName) {
+
+            document.getElementById(
+                "displayStudentName"
+            ).innerText = studentName;
+
+        }
+
+
+        if (admissionNo) {
+
+            document.getElementById(
+                "displayAdmissionNo"
+            ).innerText = admissionNo;
+
+        }
+
+
+        // Display current date
+        const today = new Date();
+
+        document.getElementById(
+            "currentDate"
+        ).innerText = today.toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

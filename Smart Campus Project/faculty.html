@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Directory - Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            🎓 Smart Campus
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="faculty.html">Faculty</a>
+            <a href="clubs.html">Clubs</a>
+            <a href="campus-map.html">Campus Map</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+    <section class="page-header">
+
+        <h1>👨‍🏫 Faculty Directory</h1>
+
+        <p>
+            Find faculty members, departments, subjects and cabin locations.
+        </p>
+
+    </section>
+
+
+    <!-- Search -->
+    <section class="faculty-search-section">
+
+        <div class="faculty-search-box">
+
+            <h2>🔍 Find Faculty</h2>
+
+            <p>
+                Search by faculty name, department or subject.
+            </p>
+
+            <input
+                type="text"
+                id="facultySearch"
+                placeholder="Example: Dr. Sharma, CSE, Mathematics..."
+                onkeyup="searchFaculty()"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- Faculty List -->
+    <section class="dashboard-section">
+
+        <h2>Faculty Members</h2>
+
+        <div class="faculty-container" id="facultyContainer">
+
+
+            <!-- Faculty 1 -->
+            <div class="faculty-card">
+
+                <div class="faculty-icon">
+                    👨‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h3>Dr. Rajesh Sharma</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Computer Science & Engineering
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        Data Structures
+                    </p>
+
+                    <p>
+                        <strong>Designation:</strong>
+                        Associate Professor
+                    </p>
+
+                    <p>
+                        <strong>Cabin:</strong>
+                        CSE Block - Room 204
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        faculty@college.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Faculty 2 -->
+            <div class="faculty-card">
+
+                <div class="faculty-icon">
+                    👩‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h3>Dr. Neha Verma</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Computer Science & Engineering
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        Object Oriented Programming
+                    </p>
+
+                    <p>
+                        <strong>Designation:</strong>
+                        Assistant Professor
+                    </p>
+
+                    <p>
+                        <strong>Cabin:</strong>
+                        CSE Block - Room 210
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        faculty@college.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Faculty 3 -->
+            <div class="faculty-card">
+
+                <div class="faculty-icon">
+                    👨‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h3>Dr. Amit Kumar</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Mathematics
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        Probability & Statistics
+                    </p>
+
+                    <p>
+                        <strong>Designation:</strong>
+                        Professor
+                    </p>
+
+                    <p>
+                        <strong>Cabin:</strong>
+                        Academic Block - Room 115
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        faculty@college.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Faculty 4 -->
+            <div class="faculty-card">
+
+                <div class="faculty-icon">
+                    👩‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h3>Dr. Priya Singh</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Computer Science & Engineering
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        Operating System
+                    </p>
+
+                    <p>
+                        <strong>Designation:</strong>
+                        Assistant Professor
+                    </p>
+
+                    <p>
+                        <strong>Cabin:</strong>
+                        CSE Block - Room 218
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        faculty@college.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Faculty 5 -->
+            <div class="faculty-card">
+
+                <div class="faculty-icon">
+                    👨‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h3>Dr. Ankit Gupta</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Data Science
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        Machine Learning
+                    </p>
+
+                    <p>
+                        <strong>Designation:</strong>
+                        Assistant Professor
+                    </p>
+
+                    <p>
+                        <strong>Cabin:</strong>
+                        DS Block - Room 305
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        faculty@college.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Faculty 6 -->
+            <div class="faculty-card">
+
+                <div class="faculty-icon">
+                    👩‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h3>Dr. Pooja Mehta</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        Computer Science & Engineering
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        Web Development
+                    </p>
+
+                    <p>
+                        <strong>Designation:</strong>
+                        Assistant Professor
+                    </p>
+
+                    <p>
+                        <strong>Cabin:</strong>
+                        CSE Block - Room 225
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        faculty@college.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <!-- No Result Message -->
+        <p id="noFaculty"
+           class="no-result">
+            No faculty found.
+        </p>
+
+    </section>
+
+
+    <!-- Department Information -->
+    <section class="dashboard-section">
+
+        <h2>🏢 Departments</h2>
+
+        <div class="department-container">
+
+            <div class="department-card">
+                <span>💻</span>
+                <h3>CSE</h3>
+                <p>Computer Science & Engineering</p>
+            </div>
+
+            <div class="department-card">
+                <span>📊</span>
+                <h3>Data Science</h3>
+                <p>Computer Science & Data Science</p>
+            </div>
+
+            <div class="department-card">
+                <span>📐</span>
+                <h3>Mathematics</h3>
+                <p>Mathematics & Applied Sciences</p>
+            </div>
+
+            <div class="department-card">
+                <span>⚡</span>
+                <h3>Electrical</h3>
+                <p>Electrical & Electronics</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>🎓 Smart Campus Management Platform</h3>
+
+        <p>
+            One Campus • One Platform • One Search
+        </p>
+
+        <p>
+            Created by Prachi Choudhary
+        </p>
+
+        <p class="copyright">
+            © 2026 Smart Campus. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+
+    <!-- Faculty Search JavaScript -->
+    <script>
+
+        function searchFaculty() {
+
+            const search =
+                document.getElementById("facultySearch")
+                .value
+                .toLowerCase();
+
+            const cards =
+                document.querySelectorAll(".faculty-card");
+
+            let found = false;
+
+
+            cards.forEach(function(card) {
+
+                const text =
+                    card.innerText.toLowerCase();
+
+                if (text.includes(search)) {
+
+                    card.style.display = "flex";
+
+                    found = true;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            const noFaculty =
+                document.getElementById("noFaculty");
+
+            if (found) {
+
+                noFaculty.style.display = "none";
+
+            } else {
+
+                noFaculty.style.display = "block";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

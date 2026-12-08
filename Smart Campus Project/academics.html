@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academics - Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            🎓 Smart Campus
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="faculty.html">Faculty</a>
+            <a href="clubs.html">Clubs</a>
+            <a href="campus-map.html">Campus Map</a>
+            <a href="complaints.html">Complaints</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+    <section class="page-header">
+
+        <h1>📚 Academic Information</h1>
+
+        <p>
+            View your academic performance, attendance,
+            assignments and timetable.
+        </p>
+
+    </section>
+
+
+    <!-- Academic Summary -->
+    <section class="dashboard-section">
+
+        <h2>Academic Summary</h2>
+
+        <div class="academic-container">
+
+            <div class="academic-card">
+
+                <span>📊</span>
+
+                <h3>Current CGPA</h3>
+
+                <strong>8.56</strong>
+
+                <p>Overall Performance</p>
+
+            </div>
+
+
+            <div class="academic-card">
+
+                <span>📅</span>
+
+                <h3>Attendance</h3>
+
+                <strong>93.6%</strong>
+
+                <p>Overall Attendance</p>
+
+            </div>
+
+
+            <div class="academic-card">
+
+                <span>📝</span>
+
+                <h3>Assignments</h3>
+
+                <strong>8/10</strong>
+
+                <p>Submitted</p>
+
+            </div>
+
+
+            <div class="academic-card">
+
+                <span>🎓</span>
+
+                <h3>Semester</h3>
+
+                <strong>3rd</strong>
+
+                <p>Current Semester</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Semester Results -->
+    <section class="dashboard-section">
+
+        <h2>📊 Semester Results</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Semester</th>
+                        <th>SGPA</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Semester 1</td>
+                        <td>8.62</td>
+                        <td>23</td>
+                        <td>
+                            <span class="result-pass">
+                                Passed
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Semester 2</td>
+                        <td>8.52</td>
+                        <td>23</td>
+                        <td>
+                            <span class="result-pass">
+                                Passed
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Semester 3</td>
+                        <td>--</td>
+                        <td>--</td>
+                        <td>
+                            <span class="result-current">
+                                Current
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Attendance -->
+    <section class="dashboard-section">
+
+        <h2>📅 Subject-wise Attendance</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Subject</th>
+                        <th>Total Classes</th>
+                        <th>Attended</th>
+                        <th>Attendance</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Operating System</td>
+                        <td>30</td>
+                        <td>29</td>
+                        <td>96.7%</td>
+                    </tr>
+
+                    <tr>
+                        <td>OOP with C++</td>
+                        <td>28</td>
+                        <td>27</td>
+                        <td>96.4%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Mathematics</td>
+                        <td>32</td>
+                        <td>29</td>
+                        <td>90.6%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Data Structures</td>
+                        <td>30</td>
+                        <td>28</td>
+                        <td>93.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Web Development</td>
+                        <td>25</td>
+                        <td>23</td>
+                        <td>92%</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Assignments -->
+    <section class="dashboard-section">
+
+        <h2>📝 Assignment Status</h2>
+
+        <div class="assignment-list">
+
+            <div class="assignment-item">
+
+                <div>
+                    <h3>OOP Assignment - II</h3>
+                    <p>Subject: Object Oriented Programming</p>
+                    <small>Deadline: 30 September 2026</small>
+                </div>
+
+                <span class="submitted">
+                    Submitted
+                </span>
+
+            </div>
+
+
+            <div class="assignment-item">
+
+                <div>
+                    <h3>OS Process Management</h3>
+                    <p>Subject: Operating System</p>
+                    <small>Deadline: 2 October 2026</small>
+                </div>
+
+                <span class="pending">
+                    Pending
+                </span>
+
+            </div>
+
+
+            <div class="assignment-item">
+
+                <div>
+                    <h3>Probability Distribution</h3>
+                    <p>Subject: Mathematics</p>
+                    <small>Deadline: 4 October 2026</small>
+                </div>
+
+                <span class="pending">
+                    Pending
+                </span>
+
+            </div>
+
+
+            <div class="assignment-item">
+
+                <div>
+                    <h3>Web Development Project</h3>
+                    <p>Subject: Full Stack Development</p>
+                    <small>Deadline: 8 October 2026</small>
+                </div>
+
+                <span class="submitted">
+                    Submitted
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Timetable -->
+    <section class="dashboard-section">
+
+        <h2>🕐 Weekly Timetable</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Day</th>
+                        <th>09:00 - 10:00</th>
+                        <th>10:00 - 11:00</th>
+                        <th>11:30 - 12:30</th>
+                        <th>02:00 - 04:00</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Monday</td>
+                        <td>OS</td>
+                        <td>OOP</td>
+                        <td>Maths</td>
+                        <td>DSA Lab</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Maths</td>
+                        <td>Web Dev</td>
+                        <td>OS</td>
+                        <td>OOP Lab</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>DSA</td>
+                        <td>OS</td>
+                        <td>OOP</td>
+                        <td>Web Lab</td>
+                    </tr>
+
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Web Dev</td>
+                        <td>Maths</td>
+                        <td>DSA</td>
+                        <td>OS Lab</td>
+                    </tr>
+
+                    <tr>
+                        <td>Friday</td>
+                        <td>OOP</td>
+                        <td>DSA</td>
+                        <td>Web Dev</td>
+                        <td>Project Lab</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>🎓 Smart Campus Management Platform</h3>
+
+        <p>
+            One Campus • One Platform • One Search
+        </p>
+
+        <p>
+            Created by Prachi Choudhary
+        </p>
+
+        <p class="copyright">
+            © 2026 Smart Campus. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
