@@ -10,6 +10,7 @@ mongoose
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.log('MongoDB error:', err.message));
 
+  
 // Student ka schema aur model
 const studentSchema = new mongoose.Schema({
   name: String,
