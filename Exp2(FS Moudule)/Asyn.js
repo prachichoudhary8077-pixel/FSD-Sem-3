@@ -15,6 +15,7 @@ fs.readFile('sample.txt','utf8',(err,data)=>{
         console.log('error reading file',err);
         return;
     }
+    
     console.log('file context: ');
     console.log(data);
 } )
