@@ -10,6 +10,7 @@ const student = new EventEmitter();
 student.on("login", () => {
     console.log("Student logged successfully");
 });
+
 student.on("assignment", () => {
     console.log("Assignment submitted");
 });
