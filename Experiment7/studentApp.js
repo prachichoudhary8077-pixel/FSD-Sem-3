@@ -25,6 +25,7 @@ app.get('/students', async (req, res) => {
   res.json(students);
 });
 
+
 // Ek student dekho
 app.get('/students/:id', async (req, res) => {
   try {
@@ -41,6 +42,7 @@ app.post('/students', async (req, res) => {
   const student = await Student.create(req.body);
   res.status(201).json(student);
 });
+
 
 // Student update karo
 app.put('/students/:id', async (req, res) => {
