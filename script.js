@@ -23,6 +23,7 @@ form.addEventListener("submit", function(e){
     };
 
     students.push(student);
+    
 
     localStorage.setItem("students", JSON.stringify(students));
 
