@@ -1,35 +1,189 @@
-// STUDENT INFORMATION SYSTEM
-// ***by giving value already***
-// function multiply(a,b){
-//     return a*b;
-// }
-// let result = multiply(3,4);
-// console.log(result);
-
-
-// by taking value from user
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplication Program</title>
+    <title>Student Information System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .delete-btn {
+            background-color: #e74c3c;
+            padding: 6px 10px;
+            font-size: 13px;
+            width: auto;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
 </head>
 <body>
-    <h1>Multiplication of Two Numbers</h1>
-    <input type="number" id="num1" placeholder="Enter first number">
-    <input type="number" id="num2" placeholder="Enter second number">
-    <br>
-    <button onclick="multiply()">Multiply</button>
-    <h2 id="result"></h2>
-    <script>
-        function multiply() {
-            let num1 = document.getElementById("num1").value;
-            let num2 = document.getElementById("num2").value;
-            let result = num1 * num2;
-            document.getElementById("result").innerHTML =
-                "Multiplication = " + result;
-        }
-    </script>
+
+<div class="container">
+    <h1>Student Information System</h1>
+
+    <!-- PART 1: Taking Value from User -->
+    <h2>Add New Student</h2>
+    <form id="studentForm">
+        <div class="form-group">
+            <input type="text" id="rollNo" placeholder="Roll Number (e.g. 104)" required>
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="number" id="age" placeholder="Age" min="5" max="100" required>
+            <select id="course" required>
+                <option value="" disabled selected>Select Course</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Electronics">Electronics</option>
+            </select>
+            <input type="text" id="grade" placeholder="Grade (e.g. A, B+)" required>
+        </div>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- Display Table -->
+    <h2>Student Records</h2>
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentTableBody">
+            <!-- Data will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // ==========================================
+    // 1. BY GIVING VALUE ALREADY (Pre-loaded Data)
+    // ==========================================
+    let students = [
+        { rollNo: "101", name: "Aarav Sharma", age: 20, course: "Computer Science", grade: "A" },
+        { rollNo: "102", name: "Priya Verma", age: 19, course: "Information Technology", grade: "A+" },
+        { rollNo: "103", name: "Rohan Singh", age: 21, course: "Mechanical", grade: "B+" }
+    ];
+
+    const tableBody = document.getElementById("studentTableBody");
+    const studentForm = document.getElementById("studentForm");
+
+    // Function to display students in the table
+    function renderTable() {
+        tableBody.innerHTML = ""; // Clear existing rows
+
+        students.forEach((student, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${student.rollNo}</td>
+                <td>${student.name}</td>
+                <td>${student.age}</td>
+                <td>${student.course}</td>
+                <td>${student.grade}</td>
+                <td><button class="delete-btn" onclick="deleteStudent(${index})">Delete</button></td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Function to delete a student
+    function deleteStudent(index) {
+        students.splice(index, 1);
+        renderTable();
+    }
+
+    // ==========================================
+    // 2. BY TAKING VALUE FROM USER (Form Submit)
+    // ==========================================
+    studentForm.addEventListener("submit", function(event) {
+        event.preventDefault(); // Stop page from refreshing
+
+        // Get values from input fields
+        const newStudent = {
+            rollNo: document.getElementById("rollNo").value.trim(),
+            name: document.getElementById("name").value.trim(),
+            age: document.getElementById("age").value.trim(),
+            course: document.getElementById("course").value,
+            grade: document.getElementById("grade").value.trim()
+        };
+
+        // Add new student to the array and update table
+        students.push(newStudent);
+        renderTable();
+
+        // Clear the form inputs
+        studentForm.reset();
+    });
+
+    // Initial call to show the pre-loaded students when the page opens
+    renderTable();
+</script>
+
 </body>
 </html>
