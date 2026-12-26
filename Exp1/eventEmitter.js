@@ -30,7 +30,7 @@ button.emit('click');
 button.emit('mouseover');
 
 
-// --- PART 3: Visualize Event Loop ---
+// // --- PART 3: Visualize Event Loop ---
 
 console.log("Start");
 
