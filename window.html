@@ -1,23 +1,33 @@
-// Window.open(),windo.open("URL")
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Window Event</title>
-
-
 </head>
-
 <body>
 
-   <button onclick="openWindow()">Open New Window</button>
+    <button type="button" onclick="openWindow()">Open New Window</button>
+    <button type="button" onclick="closeOpenedWindow()">Close Window</button>
 
     <script>
-        function openWindow(){
-            // window.open("https://www.youtube.com/","_parent","width: 500px, height:400px");
-             window.open(" ","blank","width: 500px, height:500px");
+        let popupWindow = null;
+
+        function openWindow() {
+            const url = "https://example.com"; // Or "about:blank" for an empty window
+            const features = "width=500,height=500,left=200,top=150,noopener,noreferrer";
+
+            popupWindow = window.open(url, "_blank", features);
+
+            if (!popupWindow) {
+                alert("Pop-up blocked! Please allow pop-ups for this site.");
+            }
+        }
+
+        function closeOpenedWindow() {
+            if (popupWindow && !popupWindow.closed) {
+                popupWindow.close();
+            }
         }
     </script>
 </body>
