@@ -36,3 +36,4 @@ console.log(result);
 
 let name = prompt("Enter your name");
 alert("Hello " + name);
+
