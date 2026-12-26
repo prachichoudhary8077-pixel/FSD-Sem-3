@@ -1,1 +1,0 @@
-{"name":"exp-10","version":"1.0.0","main":"exp.js","scripts":{"start":"node exp.js"},"dependencies":{"express":"^4.21.2"}}
