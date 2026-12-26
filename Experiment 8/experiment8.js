@@ -36,6 +36,7 @@ async function main() {
         console.log("\n1. Five Student Records:");
         console.table(await Student.find().select("-_id -__v").lean());
 
+
         // 2. Find students older than 20
         console.log("\n2. Students Older Than 20:");
 
@@ -43,6 +44,7 @@ async function main() {
             age: {$gt: 20}
         }).select("-_id -__v").lean());
 
+        
         // 3. Update student's age using $set
         await Student.updateOne(
             {name: "Anjali"},
