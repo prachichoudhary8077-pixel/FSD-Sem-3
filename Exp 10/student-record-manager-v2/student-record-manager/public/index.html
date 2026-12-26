@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Record Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 20%, #0f172a 0%, #060b19 55%, #020617 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .doraemon-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, 82vw);
+      opacity: 0.38;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 42px rgba(14, 165, 233, 0.35));
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Soft ambient cyan aura -->
+  <div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center">
+    <div class="w-[460px] h-[460px] rounded-full bg-sky-500/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Doraemon-inspired SVG Background -->
+  <svg class="doraemon-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="200" cy="195" r="145" fill="#00a0e9" />
+    <ellipse cx="200" cy="220" rx="120" ry="105" fill="#ffffff" />
+    <!-- Eyes -->
+    <ellipse cx="165" cy="135" rx="28" ry="34" fill="#ffffff" stroke="#0f172a" stroke-width="5" />
+    <ellipse cx="235" cy="135" rx="28" ry="34" fill="#ffffff" stroke="#0f172a" stroke-width="5" />
+    <circle cx="176" cy="142" r="8" fill="#0f172a" />
+    <circle cx="224" cy="142" r="8" fill="#0f172a" />
+    <circle cx="178" cy="139" r="3" fill="#ffffff" />
+    <circle cx="222" cy="139" r="3" fill="#ffffff" />
+    <!-- Nose -->
+    <circle cx="200" cy="175" r="16" fill="#e60012" stroke="#0f172a" stroke-width="4" />
+    <circle cx="195" cy="170" r="4" fill="#ffffff" opacity="0.85" />
+    <!-- Mouth line & smile -->
+    <line x1="200" y1="191" x2="200" y2="265" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M 128 242 Q 200 296 272 242" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+    <!-- Whiskers -->
+    <g stroke="#0f172a" stroke-width="4" stroke-linecap="round">
+      <line x1="100" y1="175" x2="152" y2="188" />
+      <line x1="92" y1="202" x2="148" y2="202" />
+      <line x1="102" y1="230" x2="152" y2="218" />
+      <line x1="300" y1="175" x2="248" y2="188" />
+      <line x1="308" y1="202" x2="252" y2="202" />
+      <line x1="298" y1="230" x2="248" y2="218" />
+    </g>
+    <!-- Collar & Bell -->
+    <rect x="92" y="315" width="216" height="22" rx="11" fill="#e60012" stroke="#0f172a" stroke-width="4" />
+    <circle cx="200" cy="340" r="24" fill="#ffd700" stroke="#0f172a" stroke-width="4" />
+    <rect x="179" y="330" width="42" height="7" rx="3" fill="#e6b800" stroke="#0f172a" stroke-width="2" />
+    <circle cx="200" cy="346" r="5" fill="#0f172a" />
+    <line x1="200" y1="351" x2="200" y2="363" stroke="#0f172a" stroke-width="3" />
+  </svg>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="glass-panel rounded-2xl p-6 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Student Record Manager</h1>
+        <p class="text-sky-200/80 text-sm mt-1">MongoDB + Express REST API • Dark Glassmorphic Dashboard</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="toggleLogBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/70 hover:bg-slate-700/80 border border-slate-600/50 text-sky-200 transition">
+          API Log
+        </button>
+        <button id="openAddModalBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/25 transition">
+          + Add Student
+        </button>
+      </div>
+    </header>
+
+    <!-- Stat Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs uppercase tracking-wider text-sky-300/80">Total Students</p>
+        <p id="statTotal" class="text-3xl font-bold text-white mt-1">0</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs uppercase tracking-wider text-sky-300/80">Unique Branches</p>
+        <p id="statBranches" class="text-3xl font-bold text-white mt-1">0</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs uppercase tracking-wider text-sky-300/80">Backend Status</p>
+        <p id="statStatus" class="text-lg font-semibold text-emerald-400 mt-2">Checking...</p>
+      </div>
+    </section>
+
+    <!-- Search & Table -->
+    <section class="glass-panel rounded-2xl p-6 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <h2 class="text-lg font-semibold text-white">Student Records</h2>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by name, roll no, branch..."
+          class="w-full sm:w-72 px-4 py-2 rounded-xl bg-slate-900/70 border border-slate-700/70 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400"
+        />
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-sky-200/80 border-b border-slate-700/70">
+              <th class="py-3 px-3">Roll No</th>
+              <th class="py-3 px-3">Name</th>
+              <th class="py-3 px-3">Branch</th>
+              <th class="py-3 px-3">Year</th>
+              <th class="py-3 px-3">Email</th>
+              <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="hidden text-center text-slate-400 py-8 text-sm">
+        No students found. Click "+ Add Student" to create a record.
+      </p>
+    </section>
+
+    <!-- Collapsible API Log -->
+    <section id="apiLogPanel" class="glass-panel rounded-2xl p-5 hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-semibold text-sky-300">Live API Request Log</h3>
+        <button id="clearLogBtn" class="text-xs text-slate-400 hover:text-white">Clear</button>
+      </div>
+      <div id="apiLogList" class="space-y-2 max-h-56 overflow-y-auto text-xs font-mono text-slate-300"></div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6">
+      <h2 id="modalTitle" class="text-xl font-bold text-white mb-4">Add Student</h2>
+      <form id="studentForm" class="space-y-3">
+        <input type="hidden" id="studentId" />
+        <div>
+          <label class="block text-xs text-sky-200/80 mb-1">Full Name</label>
+          <input id="nameInput" required class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-sky-200/80 mb-1">Roll No</label>
+            <input id="rollNoInput" required class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-sky-200/80 mb-1">Year (1-4)</label>
+            <input id="yearInput" type="number" min="1" max="4" required class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-sky-200/80 mb-1">Branch</label>
+          <input id="branchInput" required placeholder="e.g. CSE-DS" class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-sky-200/80 mb-1">Email</label>
+          <input id="emailInput" type="email" required class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" id="closeModalBtn" class="px-4 py-2 rounded-xl text-sm bg-slate-800 hover:bg-slate-700 text-slate-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-sky-400/40 text-sm text-white shadow-xl"></div>
+
+  <script>
+    const API_BASE = '/api/students';
+    let students = [];
+
+    const tableBody = document.getElementById('studentTableBody');
+    const emptyState = document.getElementById('emptyState');
+    const statTotal = document.getElementById('statTotal');
+    const statBranches = document.getElementById('statBranches');
+    const statStatus = document.getElementById('statStatus');
+    const searchInput = document.getElementById('searchInput');
+    const modal = document.getElementById('studentModal');
+    const form = document.getElementById('studentForm');
+    const apiLogPanel = document.getElementById('apiLogPanel');
+    const apiLogList = document.getElementById('apiLogList');
+
+    function logApi(method, url, status) {
+      const time = new Date().toLocaleTimeString();
+      const entry = document.createElement('div');
+      entry.className = 'px-3 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800';
+      entry.textContent = `[${time}] ${method} ${url} -> ${status}`;
+      apiLogList.prepend(entry);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    async function fetchStudents(search = '') {
+      const url = search ? `${API_BASE}?search=${encodeURIComponent(search)}` : API_BASE;
+      try {
+        const res = await fetch(url);
+        logApi('GET', url, res.status);
+        if (!res.ok) throw new Error('API error');
+        students = await res.json();
+        statStatus.textContent = 'Connected (MongoDB)';
+        statStatus.className = 'text-lg font-semibold text-emerald-400 mt-2';
+        renderStudents();
+      } catch (err) {
+        statStatus.textContent = 'Disconnected';
+        statStatus.className = 'text-lg font-semibold text-rose-400 mt-2';
+        showToast('Could not reach backend API.');
+      }
+    }
+
+    function renderStudents() {
+      tableBody.innerHTML = '';
+      statTotal.textContent = students.length;
+      const branches = new Set(
+        students.map(s => (s.branch || 'N/A').trim().toUpperCase())
+      );
+      statBranches.textContent = branches.size;
+
+      if (students.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      students.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/40 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono text-sky-300">${s.rollNo || '-'}</td>
+          <td class="py-3 px-3 font-medium text-white">${s.name || '-'}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-xs">${s.branch || 'N/A'}</span></td>
+          <td class="py-3 px-3 text-slate-300">${s.year || '-'}</td>
+          <td class="py-3 px-3 text-slate-300">${s.email || '-'}</td>
+          <td class="py-3 px-3 text-right space-x-2">
+            <button onclick='openEditModal(${JSON.stringify(s)})' class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300">Edit</button>
+            <button onclick="deleteStudent('${s._id}')" class="text-xs px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function openModal(title = 'Add Student') {
+      document.getElementById('modalTitle').textContent = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      form.reset();
+      document.getElementById('studentId').value = '';
+    }
+
+    window.openEditModal = (s) => {
+      document.getElementById('studentId').value = s._id;
+      document.getElementById('nameInput').value = s.name || '';
+      document.getElementById('rollNoInput').value = s.rollNo || '';
+      document.getElementById('branchInput').value = s.branch || '';
+      document.getElementById('yearInput').value = s.year || '';
+      document.getElementById('emailInput').value = s.email || '';
+      openModal('Edit Student');
+    };
+
+    window.deleteStudent = async (id) => {
+      const url = `${API_BASE}/${id}`;
+      const res = await fetch(url, { method: 'DELETE' });
+      logApi('DELETE', url, res.status);
+      if (res.ok) {
+        showToast('Student deleted.');
+        fetchStudents(searchInput.value.trim());
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('studentId').value;
+      const payload = {
+        name: document.getElementById('nameInput').value.trim(),
+        rollNo: document.getElementById('rollNoInput').value.trim(),
+        branch: document.getElementById('branchInput').value.trim(),
+        year: Number(document.getElementById('yearInput').value),
+        email: document.getElementById('emailInput').value.trim()
+      };
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `${API_BASE}/${id}` : API_BASE;
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      logApi(method, url, res.status);
+      if (res.ok) {
+        showToast(id ? 'Student updated.' : 'Student added.');
+        closeModal();
+        fetchStudents(searchInput.value.trim());
+      } else {
+        const err = await res.json().catch(() => ({}));
+        showToast(err.message || 'Save failed.');
+      }
+    });
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => openModal('Add Student'));
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('toggleLogBtn').addEventListener('click', () => apiLogPanel.classList.toggle('hidden'));
+    document.getElementById('clearLogBtn').addEventListener('click', () => apiLogList.innerHTML = '');
+    searchInput.addEventListener('input', (e) => fetchStudents(e.target.value.trim()));
+
+    fetchStudents();
+  </script>
+</body>
+</html>
