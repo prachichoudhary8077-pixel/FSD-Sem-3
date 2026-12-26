@@ -28,7 +28,7 @@ const server = http.createServer((req, res) => {
         res.end(data);
     }
 
-    // 
+    
     // POST route
     else if (req.method === 'POST' && req.url === '/data') {
         let body = '';
