@@ -1,0 +1,3 @@
+admissionNo,name,branch,semester,section,email,cgpa,attendance,password
+DEMO001,Demo Student One,CSE-DS,3,A,demo1@example.com,8.5,90,DemoOnly-Student-001!
+DEMO002,Demo Student Two,CSE,3,B,demo2@example.com,8.1,85,DemoOnly-Student-002!
